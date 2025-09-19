@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</head>
+<body>
+  <div class="main">
+    <!-- Sidebar -->
+    <div class="left">
+      <div class="simliebox">
+        <span class="material-symbols-outlined icon">sentiment_excited</span>
+        <div class="whatsapp">
+          <div>WHATSAPP</div>
+          <div>CRM</div>
+        </div>
+      </div>
+      <div class="dashbord" onclick="showWelcome()">Dashboard</div>
+      <div class="itemlist">
+        <ul>
+          <li onclick="showForm()">Enter Lead</li>
+          <li onclick="showCustomers()">Customer Management</li>
+        </ul>
+      </div>
+      <div class="button">
+        <button>Logout</button>
+      </div>
+    </div>
+
+    <!-- Right content -->
+    <div class="right">
+      <div class="nav">
+  <span class="nav-left">
+    <span class="hamburger" onclick="toggleSidebar()">☰</span>
+  </span>
+
+  <div class="nav-right">
+    <div class="search">
+      <input type="text" placeholder="Search...">
+      <button>Search</button>
+    </div>
+    <div class="message">🔔</div>
+    <div class="logodigiverse">LOGO</div>
+  </div>
+</div>
+
+      <div class="container" id="container">
+        <h1>Welcome to CRM Dashboard</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Follow-up Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Edit Lead</h2>
+      <form id="modalForm">
+        <input type="hidden" id="editIndex">
+        <label>Serial No:</label>
+        <input type="number" id="editSerial" required placeholder="Enter serial no">
+
+        <label>Name:</label>
+        <input type="text" id="editName" required placeholder="Enter name" title="Name">
+        <label>City:</label>
+        <input type="text" id="editCity" required placeholder="Enter city" title="City">
+        <label>Phone:</label>
+          <div class="phone-row">
+            <select id="editCountryCode" required title="Country Code">
+              <option value="+91">🇮🇳 India (+91)</option>
+              <option value="+1">🇺🇸 USA (+1)</option>
+              <option value="+44">🇬🇧 UK (+44)</option>
+              <option value="+61">🇦🇺 Australia (+61)</option>
+              <option value="+81">🇯🇵 Japan (+81)</option>
+            </select>
+            <input type="number" id="editPhone" required placeholder="Phone number">
+          </div>
+
+        <label>Requirement:</label>
+        <input type="text" id="editRequirement" required placeholder="Enter requirement" title="Requirement">
+        <label>Address:</label>
+        <textarea id="editAddress" required title="Address" placeholder="Enter address"></textarea>
+        <label>Status:</label>
+        <select id="editStatus" title="Status">
+          <option value="New">New</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Closed">Closed</option>
+        </select>
+        <div class="modal-footer">
+          <button type="submit">Save</button>
+          <button type="button" onclick="deleteLead()">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
